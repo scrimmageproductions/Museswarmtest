@@ -1,0 +1,115 @@
+/* Swarm Beats — retro neon UI. No external assets or fonts. */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: radial-gradient(120% 90% at 50% 0%, #2a0a4a 0%, #120826 55%, #070313 100%);
+  color: #f4eaff;
+  font-family: "Courier New", ui-monospace, monospace;
+  min-height: 100vh;
+}
+
+h1 {
+  text-align: center;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #00e5ff;
+  text-shadow: 0 0 8px rgba(0,229,255,.9), 2px 2px 0 #ff2bd6;
+  margin: 8px 0 14px;
+}
+
+canvas, .sb-visualizer {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: 180px;
+  margin: 0 auto 14px;
+  border: 2px solid #ff2bd6;
+  border-radius: 10px;
+  box-shadow: 0 0 18px rgba(255,43,214,.55), inset 0 0 24px rgba(0,229,255,.25);
+  background: #120826;
+}
+
+.sb-ui { max-width: 960px; margin: 0 auto; }
+
+.sb-transport, .sb-sliders {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.sb-btn, .sb-select {
+  min-height: 44px;
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: bold;
+  letter-spacing: .06em;
+  color: #00e5ff;
+  background: #1b0b3b;
+  border: 2px solid #00e5ff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,229,255,.45);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.sb-btn:active { transform: translateY(1px); }
+.sb-btn.sb-on { color: #120826; background: #ff2bd6; border-color: #ff2bd6; box-shadow: 0 0 14px rgba(255,43,214,.8); }
+.sb-play { color: #120826; background: #00e5ff; font-size: 1.05rem; min-width: 120px; }
+.sb-select { color: #ffe95a; border-color: #ffe95a; box-shadow: 0 0 10px rgba(255,233,90,.4); }
+
+.sb-field { display: inline-flex; align-items: center; gap: 8px; color: #ff9de2; font-weight: bold; }
+.sb-slider-field input[type="range"] { width: 140px; min-height: 36px; accent-color: #ff2bd6; cursor: pointer; }
+.sb-readout { min-width: 64px; color: #ffe95a; text-shadow: 0 0 6px rgba(255,233,90,.7); }
+
+.sb-grid-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 2px solid rgba(0,229,255,.6);
+  border-radius: 10px;
+  padding: 10px;
+  background: rgba(7,3,19,.65);
+  box-shadow: inset 0 0 24px rgba(255,43,214,.25);
+}
+.sb-grid { min-width: 700px; display: flex; flex-direction: column; gap: 6px; }
+.sb-row { display: grid; grid-template-columns: 64px repeat(16, minmax(36px, 1fr)); gap: 4px; align-items: stretch; }
+.sb-row-label {
+  display: flex; align-items: center; justify-content: flex-end;
+  padding-right: 6px; font-weight: bold; letter-spacing: .05em; color: #00e5ff;
+  text-shadow: 0 0 6px rgba(0,229,255,.8);
+}
+.sb-step {
+  min-width: 36px; min-height: 44px;
+  padding: 2px;
+  font: inherit; font-size: .72rem; font-weight: bold;
+  color: #120826;
+  background: #241047;
+  border: 1px solid rgba(0,229,255,.45);
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.sb-step.sb-beat-start { margin-left: 8px; border-left: 3px solid rgba(255,233,90,.85); }
+.sb-row .sb-step:first-of-type.sb-beat-start { margin-left: 0; }
+.sb-step.sb-active { outline: 2px solid #fff; outline-offset: 1px; filter: brightness(1.55); }
+.sb-row-kick .sb-step.sb-on { background: #ff2bd6; box-shadow: 0 0 12px rgba(255,43,214,.9); }
+.sb-row-snare .sb-step.sb-on { background: #ffe95a; box-shadow: 0 0 12px rgba(255,233,90,.9); }
+.sb-row-hat .sb-step.sb-on { background: #00e5ff; box-shadow: 0 0 12px rgba(0,229,255,.9); }
+.sb-row-openHat .sb-step.sb-on { background: #7CFC00; box-shadow: 0 0 12px rgba(124,252,0,.9); }
+.sb-row-bass .sb-step.sb-on { background: #ff8c1a; box-shadow: 0 0 12px rgba(255,140,26,.9); }
+.sb-row-chords .sb-step.sb-on { background: #b26bff; color: #fff; box-shadow: 0 0 12px rgba(178,107,255,.95); }
+
+.sb-hint { text-align: center; color: #c9b8ff; font-size: .85rem; }
+
+@media (max-width: 640px) {
+  body { padding: 10px; }
+  canvas, .sb-visualizer { height: 130px; }
+  .sb-slider-field input[type="range"] { width: 110px; }
+  .sb-btn, .sb-select { padding: 8px 12px; }
+  .sb-grid { min-width: 660px; }
+}
